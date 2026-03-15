@@ -1,0 +1,73 @@
+# ============================================
+# 影片粗剪工具 - 配置文件
+# ============================================
+# 請根據以下說明填寫您的 Aliyun 資源配置
+# ============================================
+
+# Aliyun 帳號配置
+aliyun:
+  # AccessKey ID (於 Aliyun 控制台取得)
+  # 資源需求：RAM 訪問控制中建立的 AccessKey
+  access_key_id: "YOUR_ACCESS_KEY_ID"
+  
+  # AccessKey Secret (於 Aliyun 控制台取得)
+  access_key_secret: "YOUR_ACCESS_KEY_SECRET"
+  
+  # 區域 ID (例如：cn-shanghai, cn-beijing, ap-southeast-1)
+  # 資源需求：需與開通服務的区域一致
+  region_id: "cn-shanghai"
+
+# 智能語音交互 (Intelligent Speech Interaction) 配置
+# 資源需求：需於 Aliyun 控制台開通「智能語音交互」服務
+# 服務連結：https://nls-portal.console.aliyun.com/
+speech:
+  # 語音辨識服務版本
+  # 可選："2.0" (推薦) 或 "1.0"
+  version: "2.0"
+  
+  # 辨識語言
+  # 可選：zh-CN (簡體中文), zh-TW (繁體中文), en-US (英文), ja-JP (日文) 等
+  language: "zh-TW"
+  
+  # 是否啟用時間戳記 (必須為 true 才能進行後續剪輯)
+  enable_timestamp: true
+  
+  # 語音辨識模型
+  # 可選："universal" (通用模型), "8k" (電話語音), "16k" (高品質錄音)
+  model: "universal"
+
+# 工作流程配置
+workflow:
+  # 工作目錄 (相對於本腳本位置，或使用絕對路徑)
+  work_dir: "./work"
+  
+  # 輸出目錄
+  output_dir: "./output"
+  
+  # 臨時檔案目錄
+  temp_dir: "./temp"
+  
+  # 音訊提取格式 (建議使用 wav 以獲得最佳辨識效果)
+  audio_format: "wav"
+  
+  # 音訊採樣率 (Aliyun 語音辨識建議 16000Hz)
+  audio_sample_rate: 16000
+
+# FFmpeg 配置
+ffmpeg:
+  # FFmpeg 執行檔路徑 (留空則使用系統 PATH 中的 ffmpeg)
+  # Windows 範例："C:\\ffmpeg\\bin\\ffmpeg.exe"
+  # Linux/Mac 範例："/usr/bin/ffmpeg" 或留空
+  path: ""
+  
+  # 影片剪輯時是否重新編碼
+  # true: 品質較好但較慢 / false: 快速但可能有關鍵影格限制
+  reencode: false
+
+# 日誌配置
+logging:
+  # 日誌級別：DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+  
+  # 日誌檔案路徑
+  file: "./video-editor.log"
